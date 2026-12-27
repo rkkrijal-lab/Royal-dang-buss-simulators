@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
 fun BusGameDemo() {
     var speed by remember { mutableIntStateOf(0) }
     var passengers by remember { mutableIntStateOf(12) }
-    var mirrors by remember { mutableStateOf(false) }
+    var mirrors by remember { mutableStateOf(false) var steering by remember { mutableStateOf("CENTER") }}
     val dark = Color(0xFF15171B)
     val red = Color(0xFFD71920)
     MaterialTheme {
@@ -53,7 +53,31 @@ fun BusGameDemo() {
                 OutlinedButton(onClick = { passengers = (passengers + 1).coerceAtMost(60) }, modifier = Modifier.weight(1f)) { Text("＋ Passenger") }
                 OutlinedButton(onClick = { mirrors = !mirrors }, modifier = Modifier.weight(1f)) { Text(if (mirrors) "Hide mirrors" else "Show mirrors") }
             }
-            Text(if (mirrors) "LEFT MIRROR     |     RIGHT MIRROR" else "Steering controls: ◀     ▶", color = Color.LightGray, modifier = Modifier.padding(8.dp))
+            Text(if (mirrors) Row(
+    Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(12.dp)
+) {
+    Button(
+        onClick = { steering = "LEFT" },
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("◀ LEFT")
+    }
+
+    Button(
+        onClick = { steering = "RIGHT" },
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("RIGHT ▶")
+    }
+}
+
+Text(
+    "STEERING: $steering",
+    color = Color.White,
+    fontSize = 17.sp,
+    fontWeight = FontWeight.Bold
+)"LEFT MIRROR     |     RIGHT MIRROR" else "Steering controls: ◀     ▶", color = Color.LightGray, modifier = Modifier.padding(8.dp))
         }
     }
 }
