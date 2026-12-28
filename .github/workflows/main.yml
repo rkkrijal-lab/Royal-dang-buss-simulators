@@ -15,8 +15,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        uses: 
         with:
           distribution: temurin
           java-version: '17'
