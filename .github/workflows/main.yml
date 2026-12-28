@@ -15,15 +15,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-        uses: 
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Setup Android SDK
-        uses:uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v4
 
       - name: Grant permission
         run: chmod +x gradlew
@@ -36,3 +35,4 @@ jobs:
         with:
           name: Royal-Dang-Bus-Simulator-APK
           path: app/build/outputs/apk/debug/*.apk
+
