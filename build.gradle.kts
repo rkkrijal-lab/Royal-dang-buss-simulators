@@ -20,6 +20,7 @@ android {
     sourceSets {
         getByName("main") {
             java.srcDirs(".")
+            assets.srcDirs("src/main/assets")
         }
     }
 }
@@ -31,9 +32,6 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
     debugImplementation("androidx.compose.ui:ui-tooling")
-}
-tasks.named("compileDebugKotlin") {
-    dependsOn("mergeDebugAssets")
 }
 
 
