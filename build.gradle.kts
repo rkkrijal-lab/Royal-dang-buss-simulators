@@ -18,9 +18,11 @@ android {
     }
 
     sourceSets {
-        getByName("main") {
-            java.srcDirs(".")
-            assets.srcDirs("src/main/assets")
+    getByName("main") {
+        java.srcDirs("src/main/java")
+        assets.srcDirs("src/main/assets")
+    }
+}
         }
     }
 }
