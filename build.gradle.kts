@@ -1,4 +1,3 @@
-
 plugins {
     id("com.android.application") version "8.7.3"
     id("org.jetbrains.kotlin.android") version "2.0.21"
@@ -18,11 +17,9 @@ android {
     }
 
     sourceSets {
-    getByName("main") {
-        java.srcDirs("src/main/java")
-        assets.srcDirs("src/main/assets")
-    }
-}
+        getByName("main") {
+            java.srcDirs("src/main/java")
+            assets.srcDirs("src/main/assets")
         }
     }
 }
